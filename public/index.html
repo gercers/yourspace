@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101116"><title>YourSpace</title>
+<style>
+:root{--bg:#101116;--panel:#1d1f29;--ink:#f5f4fa;--muted:#a6a8b5;--accent:#c0adff;--line:#ffffff18;--font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.dim{opacity:.55}
+.auth-wrap{min-height:80vh;display:grid;place-items:center;padding:22px}
+.card{width:min(100%,390px);padding:27px;border:1px solid var(--line);border-radius:25px;background:#1b1d27}
+.logo{font-size:12px;letter-spacing:.22em;font-weight:900;color:#ddd4ff}
+.card h1{font-size:26px;letter-spacing:-.04em;margin:18px 0 4px}.sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;color:#c9c8d3;font-weight:700}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid #424451;background:#11131a;color:var(--ink);border-radius:11px;padding:11px 12px;font-size:13px;outline:none}
+.field input:focus{border-color:var(--accent)}.field input[type=color]{height:40px;padding:3px}
+.btn{border:1px solid var(--line);border-radius:99px;padding:9px 14px;color:var(--ink);background:#292b37;font-size:12px;font-weight:800}
+.btn.primary{background:var(--accent);color:#17131f;border-color:transparent}.btn.danger{background:#49313b;color:#ffd9e1}.btn.full{width:100%;margin-top:8px}.btn.tiny{font-size:10px;padding:7px 10px}
+.hint{font-size:10px;color:var(--muted);line-height:1.5}.error{color:#ff9caa;font-size:11px;min-height:16px;margin-top:8px}
+.admin-shell{width:min(100%,900px);margin:auto;padding:24px 18px 50px}.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.admin-head h1{font-size:23px;margin:5px 0}.admin-head p{margin:0;color:var(--muted);font-size:12px}.row{display:flex;gap:8px;flex-wrap:wrap}
+.panel{border:1px solid var(--line);border-radius:20px;background:#1b1d27;padding:18px;margin:13px 0}.panel h2{font-size:16px;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid2 .field{margin:0}
+.acc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#222430;margin-bottom:9px;flex-wrap:wrap}
+.acc strong{display:block;font-size:13px}.acc small{display:block;color:var(--muted);font-size:10px;overflow-wrap:anywhere}
+.page{width:min(100%,490px);margin:auto;padding:15px 15px 45px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:5px 2px 17px;gap:8px;flex-wrap:wrap}.brand{font-size:11px;letter-spacing:.2em;font-weight:900;color:var(--accent)}.actions{display:flex;gap:7px;flex-wrap:wrap}
+.cover{height:190px;border-radius:27px;overflow:hidden;position:relative;border:1px solid var(--line)}.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar{width:112px;height:112px;border-radius:50%;border:5px solid var(--bg);margin:-57px auto 0;position:relative;overflow:hidden;display:grid;place-items:center;font-size:35px;font-weight:900;box-shadow:0 9px 30px #0008;color:#fff}.avatar img{width:100%;height:100%;object-fit:cover}
+.identity{text-align:center;padding:11px 10px 0}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--accent);font-weight:900}.name{font-size:30px;letter-spacing:-.045em;line-height:1.15;margin:7px 0 4px}
+.role{font-size:13px;font-weight:650}.bio{font-size:13px;color:var(--muted);max-width:340px;margin:12px auto 0}
+.status{display:inline-flex;align-items:center;gap:7px;margin-top:13px;border:1px solid var(--line);border-radius:99px;padding:6px 11px;font-size:11px;color:var(--muted)}.dot{width:7px;height:7px;border-radius:50%;background:#80d8a8;box-shadow:0 0 12px #80d8a8}
+.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 14px}
+.social-card{min-width:0;min-height:127px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:19px;padding:12px 8px 13px;background:var(--panel)}a.social-card:hover{border-color:var(--accent)}
+.social-tile{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;position:relative;background:#303240;color:#fff;font-size:22px;font-weight:900}.social-tile img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.badge{position:absolute;left:-6px;top:-5px;width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#303240;border:1px solid #ffffff18;font-size:12px;font-weight:900}
+.badge.facebook{background:#1877f2}.badge.instagram{background:linear-gradient(135deg,#7654d8,#e64d83,#f3a44c)}.badge.tiktok{background:#090a0e}.badge.youtube{background:#f12626}.badge.linkedin{background:#0a66c2}.badge.x{background:#080808}.badge.github{background:#30313a}
+.social-copy{min-width:0;width:100%}.social-copy strong{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.social-copy small{display:block;color:var(--muted);font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.social-card.editing{border-color:var(--accent);gap:6px}.social-card.editing input{width:100%;min-width:0;border:1px solid #464454;background:#11131a;color:#fff;border-radius:8px;padding:6px;font-size:10px}
+.mini{border:1px solid #51496b;background:#292638;color:#e4dcff;border-radius:8px;padding:6px 7px;font-size:9px;font-weight:700}.mini.danger{background:#49313b;color:#ffd9e1;border-color:transparent}.social-card.editing .row{gap:4px;flex-wrap:nowrap}
+.add-link{width:100%;border:1px dashed var(--accent);background:var(--panel);color:var(--accent);border-radius:14px;padding:11px;font-size:12px;font-weight:800}
+.section{margin-top:26px}.kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}h2.t{font-size:18px;letter-spacing:-.03em;margin:2px 0 12px}
+.box{border:1px solid var(--line);border-radius:21px;background:var(--panel);padding:17px}.box p{margin:0;color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.chip{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--accent);font-size:10px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:10px}.features .box:first-child{grid-column:1/-1}.features h3{font-size:13px;margin:0 0 4px}.features p{font-size:11px}.fi{font-size:22px;margin-bottom:8px}
+.contact{display:flex;justify-content:space-between;align-items:center;gap:12px}.contact h3{font-size:14px;margin:0}.contact p{font-size:11px;margin:4px 0 0}
+.contact a{white-space:nowrap;text-decoration:none;background:var(--accent);color:#17131f;padding:9px 13px;border-radius:99px;font-size:11px;font-weight:900}
+.footer{text-align:center;color:var(--muted);font-size:10px;padding-top:27px}
+.edit-hint{text-align:center;color:var(--accent);font-size:10px;margin:0 0 12px}
+.editing-on [contenteditable=true]{outline:1px dashed var(--accent);outline-offset:4px;border-radius:5px;cursor:text}.editing-on .cover,.editing-on .avatar{outline:1px dashed var(--accent);outline-offset:3px;cursor:pointer}
+.edit-in{width:100%;border:1px solid #424451;background:#11131a;color:#fff;border-radius:10px;padding:9px;font-size:12px;margin-top:10px}
+dialog{border:1px solid #555064;background:#1b1d27;color:var(--ink);border-radius:22px;width:min(94%,460px);max-height:92vh;padding:0}dialog::backdrop{background:#05050acc}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}.mh h2{font-size:16px;margin:0}.close{background:none;border:0;color:#fff;font-size:24px}.mb{padding:16px 18px 20px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nfc-card{border-radius:18px;padding:20px;background:linear-gradient(135deg,#3a2f63,#1c1e2b);border:1px solid #ffffff25;aspect-ratio:1.6;display:flex;flex-direction:column;justify-content:space-between}.nfc-card b{letter-spacing:.2em;font-size:12px;color:#ddd4ff}.nfc-card span{font-size:10px;color:#cfcbe0;word-break:break-all}
+.pulse{width:64px;height:64px;border-radius:50%;border:2px solid var(--accent);margin:18px auto;animation:p 1s infinite}@keyframes p{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.phone{border:8px solid #2c2e3a;border-radius:30px;height:480px;overflow:auto;background:var(--bg);margin-top:12px}.phone .page{padding-top:10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2e2a47;color:#fff;padding:10px 16px;border-radius:99px;font-size:12px;z-index:99}
+@media(max-width:400px){.grid2,.cols{grid-template-columns:1fr}}
+
+.ok{color:#9be3b7;font-size:12px;margin-top:10px;overflow-wrap:anywhere}.phone iframe{width:100%;height:100%;border:0;background:#101116}.phone{overflow:hidden}.center{text-align:center;padding:60px 20px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" class="hidden"></div>
+<script>
+const $=id=>document.getElementById(id);
+const DEF={bg:"#101116",panel:"#1d1f29",ink:"#f5f4fa",muted:"#a6a8b5",accent:"#c0adff",cover:"#69528e",font:'Inter,system-ui,-apple-system,"Segoe UI",sans-serif'};
+const FONTS=[["Modern",DEF.font],["Arial","Arial,Helvetica,sans-serif"],["Elegant serif","Georgia,serif"],["Trebuchet",'"Trebuchet MS",sans-serif'],["Monospace",'"Courier New",monospace']];
+const PLAT=[["facebook","Facebook","f",["facebook.com","fb.com"]],["instagram","Instagram","◎",["instagram.com"]],["tiktok","TikTok","♪",["tiktok.com"]],["youtube","YouTube","▶",["youtube.com","youtu.be"]],["linkedin","LinkedIn","in",["linkedin.com"]],["x","X","X",["x.com","twitter.com"]],["github","GitHub","GH",["github.com"]]];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tx=e=>(e.innerText!==undefined?e.innerText:e.textContent).trim();
+function detect(u){try{let h=new URL(u).hostname.toLowerCase().replace(/^www\./,"");let p=PLAT.find(x=>x[3].some(d=>h===d||h.endsWith("."+d)));if(p)return{id:p[0],label:p[1],mark:p[2]}}catch{}return{id:"website",label:"Website",mark:"↗"}}
+function safeUrl(u){try{let x=new URL(u);return["http:","https:"].includes(x.protocol)?x.href:"#"}catch{return"#"}}
+function toast(m){let t=$("toast");t.textContent=m;t.classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add("hidden"),2600)}
+
+/* ---------- state + api ---------- */
+let S=null;try{S=JSON.parse(localStorage.getItem("ys_auth")||"null")}catch{}
+let EDITU=null,PROF=null,work=null,pendingSocial=null;
+function setAuth(a){S=a;EDITU=null;PROF=null;work=null;try{a?localStorage.setItem("ys_auth",JSON.stringify(a)):localStorage.removeItem("ys_auth")}catch{}}
+async function api(path,method="GET",body){
+ const r=await fetch("/api"+path,{method,headers:{"content-type":"application/json",...(S?{authorization:"Bearer "+S.token}:{})},body:body?JSON.stringify(body):undefined});
+ let d={};try{d=await r.json()}catch{}
+ if(r.status===401&&S&&path!=="/login"){setAuth(null);render();throw new Error("Session expired. Sign in again.")}
+ if(!r.ok)throw new Error(d.error||"Request failed ("+r.status+")");return d}
+const origin=()=>location.origin;const pubLink=u=>origin()+"/"+u;
+const guard=fn=>async(...a)=>{try{return await fn(...a)}catch(e){toast(e.message||"Error")}};
+
+function applyTheme(t){t=t||DEF;let r=document.documentElement.style;r.setProperty("--bg",t.bg);r.setProperty("--panel",t.panel);r.setProperty("--ink",t.ink);r.setProperty("--muted",t.muted);r.setProperty("--accent",t.accent);r.setProperty("--font",t.font);document.body.style.background=`radial-gradient(ellipse at 50% -15%,${t.cover}55 0,${t.bg} 70%)`}
+
+/* ---------- page builder (same look for edit + public) ---------- */
+function socialCard(s,i,edit){let p=detect(s.url);let tile=`<div class="social-tile">${s.image?`<img src="${esc(s.image)}" alt="">`:esc(p.mark)}${s.image?`<span class="badge ${p.id}">${esc(p.mark)}</span>`:""}</div>`;
+ if(!edit)return`<a class="social-card" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${tile}<div class="social-copy"><strong>${esc(s.name||p.label)}</strong><small>${esc(s.caption||"Visit profile")}</small></div></a>`;
+ return`<div class="social-card editing" data-i="${i}">${tile}<input class="s-name" placeholder="Name" value="${esc(s.name)}"><input class="s-url" placeholder="Social URL" value="${esc(s.url)}"><input class="s-cap" placeholder="Caption" value="${esc(s.caption)}"><div class="row"><button type="button" class="mini" data-act="s-img" data-i="${i}">Image</button><button type="button" class="mini" data-act="s-noimg" data-i="${i}">No img</button></div><button type="button" class="mini danger" data-act="s-del" data-i="${i}">Remove</button></div>`}
+function buildPage(p,edit){const ce=f=>edit?` contenteditable="true" data-f="${f}"`:"";const t=p.theme||DEF;
+ const cover=`<div class="cover" ${edit?'data-act="cover"':""} style="background:linear-gradient(125deg,${esc(t.cover)},${esc(t.panel)} 58%,${esc(t.accent)}88)">${p.cover?`<img src="${esc(p.cover)}" alt="">`:""}</div>`;
+ const av=`<div class="avatar" ${edit?'data-act="avatar"':""} style="background:linear-gradient(145deg,${esc(t.accent)},${esc(t.cover)})">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:esc((p.name||"Y").trim()[0]?.toUpperCase()||"Y")}</div>`;
+ const feats=p.features.map((f,i)=>`<article class="box"><div class="fi">${["✦","⌁","↗"][i]}</div><h3${edit?` contenteditable="true" data-ft="${i}"`:""}>${esc(f.t)}</h3><p${edit?` contenteditable="true" data-fd="${i}"`:""}>${esc(f.d)}</p></article>`).join("");
+ return`${edit?'<div class="edit-hint">EDIT MODE · tap text to edit · tap cover or photo to replace</div>':""}
+ <section>${cover}${av}<div class="identity"><div class="eyebrow">A LITTLE INTRODUCTION</div><h1 class="name"${ce("name")}>${esc(p.name)}</h1><div class="role"${ce("role")}>${esc(p.role)}</div><p class="bio"${ce("bio")}>${esc(p.bio)}</p><div class="status"><span class="dot"></span><span${ce("status")}>${esc(p.status)}</span></div></div></section>
+ <section class="socials">${p.socials.map((s,i)=>socialCard(s,i,edit)).join("")}</section>${edit?'<button class="add-link" data-act="s-add">＋ Add social link</button>':""}
+ <section class="section"><div class="kicker">Get to know me</div><h2 class="t">A bit about me</h2><div class="box"><p${ce("about")}>${esc(p.about)}</p>${edit?`<input class="edit-in" id="chipsIn" placeholder="Tags, comma separated" value="${esc(p.chips.join(", "))}">`:`<div class="chips">${p.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("")}</div>`}</div></section>
+ <section class="section"><div class="kicker">What keeps me inspired</div><h2 class="t">Things I’m into</h2><div class="features">${feats}</div></section>
+ <section class="section"><div class="kicker">Let’s connect</div><h2 class="t">Have something in mind?</h2><div class="box contact"><div><h3>Let’s make something happen.</h3><p>Send me a message.</p>${edit?`<input class="edit-in" id="emailIn" placeholder="Your email" value="${esc(p.email)}">`:""}</div><a href="${p.email?"mailto:"+esc(p.email):"#"}">Get in touch ↗</a></div></section>
+ <div class="footer">MADE WITH INTENTION · ${esc((p.name||"").toUpperCase())}</div>`}
+function collect(p){document.querySelectorAll("#page [data-f]").forEach(e=>p[e.dataset.f]=tx(e));document.querySelectorAll("#page [data-ft]").forEach(e=>p.features[+e.dataset.ft].t=tx(e));document.querySelectorAll("#page [data-fd]").forEach(e=>p.features[+e.dataset.fd].d=tx(e));
+ let c=$("chipsIn");if(c)p.chips=c.value.split(",").map(x=>x.trim()).filter(Boolean);let m=$("emailIn");if(m)p.email=m.value.trim();
+ document.querySelectorAll("#page .social-card.editing").forEach(c=>{let s=p.socials[+c.dataset.i];if(!s)return;s.name=c.querySelector(".s-name").value;s.url=c.querySelector(".s-url").value;s.caption=c.querySelector(".s-cap").value})}
+function readImg(file,max,square){return new Promise(res=>{let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let w=im.width,h=im.height,sx=0,sy=0,cw,ch;if(square){let s=Math.min(w,h);sx=(w-s)/2;sy=(h-s)/2;w=h=s;cw=ch=Math.min(max,s)}else{let k=Math.min(1,max/Math.max(w,h));cw=Math.round(w*k);ch=Math.round(h*k)}let c=document.createElement("canvas");c.width=cw;c.height=ch;c.getContext("2d").drawImage(im,sx,sy,w,h,0,0,cw,ch);res(c.toDataURL("image/jpeg",.8))};im.onerror=()=>res("");im.src=r.result};r.onerror=()=>res("");r.readAsDataURL(file)})}
+
+/* ---------- views ---------- */
+async function render(){const app=$("app");const path=decodeURIComponent(location.pathname).replace(/\/+$/,"")||"/";
+ if(path!=="/"&&path!=="/index.html")return publicView(path.slice(1).toLowerCase());
+ document.title="YourSpace";
+ if(!S){applyTheme(DEF);app.innerHTML=`<div class="auth-wrap"><div class="card"><div class="logo">YOURSPACE</div><h1>Welcome back</h1><p class="sub">Sign in to manage your page.</p><form id="lf"><div class="field"><label>Username</label><input id="lu" required autocomplete="username" autocapitalize="none"></div><div class="field"><label>Password</label><input id="lp" type="password" required autocomplete="current-password"></div><button class="btn primary full" type="submit">Sign in</button><div class="error" id="le"></div></form></div></div>`;return}
+ try{if(S.role==="admin"&&!EDITU){applyTheme(DEF);return await adminView()}await editorView()}catch(e){toast(e.message)}}
+
+async function publicView(u){const app=$("app");applyTheme(DEF);app.innerHTML='<div class="center">Loading…</div>';
+ let r=await fetch("/api/public/"+encodeURIComponent(u)).catch(()=>null);
+ if(!r||!r.ok){app.innerHTML='<div class="auth-wrap"><div class="card"><div class="logo">YOURSPACE</div><h1>Page not found</h1><p class="sub">This link does not exist.</p></div></div>';return}
+ const {profile}=await r.json();applyTheme(profile.theme);document.title=profile.name+" | YourSpace";
+ app.innerHTML=`<div class="page"><div class="brand" style="padding:5px 2px 17px">YOURSPACE <span class="dim">/ PERSONAL</span></div>${buildPage(profile,false)}</div>`}
+
+async function adminView(){const {accounts}=await api("/accounts");
+ $("app").innerHTML=`<div class="admin-shell"><header class="admin-head"><div><div class="logo">YOURSPACE / CONTROL PANEL</div><h1>Admin dashboard</h1><p>Create customer accounts, design their pages, then write their link to the NFC card.</p></div><div class="row"><button class="btn" data-act="theme-all">Customization (all pages)</button><button class="btn" data-act="logout">Log out</button></div></header>
+ <div class="panel"><h2>Create account</h2><form id="cf"><div class="grid2"><div class="field"><label>Customer name</label><input id="cn" required placeholder="Alex Santos"></div><div class="field"><label>Username (becomes the link)</label><input id="cu" required pattern="[A-Za-z0-9_\\-]{3,24}" placeholder="alex"></div><div class="field"><label>Password (min 6)</label><input id="cp" required minlength="6"></div><div class="field"><label>Confirm password</label><input id="cp2" required minlength="6"></div></div><button class="btn primary" style="margin-top:13px" type="submit">＋ Create account</button><div class="error" id="ce"></div><div class="ok hidden" id="cok"></div></form></div>
+ <div class="panel"><h2>Customer accounts</h2><div id="list"></div></div></div>`;
+ $("list").innerHTML=accounts.length?accounts.map(a=>`<div class="acc"><div><strong>${esc(a.name)} · @${esc(a.username)}</strong><small>${esc(pubLink(a.username))}</small></div><div class="row"><button class="btn tiny" data-act="open" data-u="${esc(a.username)}">Open editor</button><button class="btn tiny" data-act="nfc" data-u="${esc(a.username)}">NFC preview</button><button class="btn tiny" data-act="copy" data-v="${esc(pubLink(a.username))}">Copy link</button><button class="btn tiny" data-act="pw" data-u="${esc(a.username)}">Reset password</button><button class="btn tiny danger" data-act="del" data-u="${esc(a.username)}">Delete</button></div></div>`).join(""):'<p class="hint">No accounts yet.</p>'}
+
+async function editorView(){const admin=S.role==="admin",u=admin?EDITU:S.user;
+ if(!PROF){const d=await api(admin?"/accounts/"+encodeURIComponent(u):"/me");PROF=d.profile}
+ const editing=!!work,p=work||PROF;applyTheme(p.theme);document.title=(admin?"Editor · ":"")+p.name;
+ const bar=[];if(admin)bar.push('<button class="btn" data-act="back">← Dashboard</button>');
+ if(editing)bar.push('<button class="btn primary" data-act="save">Save ✓</button><button class="btn" data-act="cancel">Cancel</button>');
+ else{if(admin)bar.push('<button class="btn" data-act="theme-one">Customization</button>');bar.push('<button class="btn primary" data-act="edit">Edit page</button>');
+  if(admin)bar.push(`<button class="btn" data-act="nfc" data-u="${esc(u)}">NFC preview</button>`);else bar.push('<button class="btn" data-act="share">Share ↗</button>')}
+ bar.push('<button class="btn" data-act="logout">Log out</button>');
+ $("app").innerHTML=`<div class="page ${editing?"editing-on":""}" id="page"><header class="topbar"><div class="brand">YOURSPACE <span class="dim">/ ${admin?"ADMIN EDITOR":"MY PAGE"}</span></div><div class="actions">${bar.join("")}</div></header>${buildPage(p,editing)}</div><input id="fCover" type="file" accept="image/*" hidden><input id="fAvatar" type="file" accept="image/*" hidden><input id="fSoc" type="file" accept="image/*" hidden>`}
+
+/* ---------- dialogs ---------- */
+function dialog(title,body){$("dlg").innerHTML=`<div class="mh"><h2>${esc(title)}</h2><button class="close" data-act="closedlg">×</button></div><div class="mb">${body}</div>`;$("dlg").showModal()}
+let themeScope="all";
+async function themeDialog(scope){themeScope=scope;let t=scope==="all"?(await api("/theme")).theme:PROF.theme;
+ dialog(scope==="all"?"Design: ALL customer pages":"Design: this page only",`<div class="field"><label>Font</label><select id="tf">${FONTS.map(f=>`<option value='${esc(f[1])}' ${f[1]===t.font?"selected":""}>${f[0]}</option>`).join("")}</select></div><div class="cols">${[["bg","Background"],["panel","Cards"],["ink","Main text"],["muted","Secondary text"],["accent","Accent"],["cover","Cover base"]].map(c=>`<div class="field"><label>${c[1]}</label><input type="color" id="t_${c[0]}" value="${esc(t[c[0]])}"></div>`).join("")}</div><div class="row" style="margin-top:14px"><button class="btn primary" data-act="theme-apply">Apply</button><button class="btn" data-act="theme-reset">Reset</button></div>`)}
+async function applyThemeValues(t){if(themeScope==="all")await api("/theme","PUT",{theme:t});else{PROF.theme=t;PROF=(await api("/accounts/"+encodeURIComponent(EDITU),"PUT",{profile:PROF})).profile}$("dlg").close();render();toast("Design saved")}
+function nfcDialog(u){const l=pubLink(u);dialog("NFC card preview",`<div class="nfc-card"><b>YOURSPACE · NFC</b><span>${esc(l)}</span></div><p class="hint" style="margin-top:12px">This exact link gets written to the card. Tapping opens it in the phone browser.</p><button class="btn primary full" data-act="tap" data-u="${esc(u)}">Tap card on phone</button><div id="tapOut"></div>`)}
+function doTap(u){const o=$("tapOut");o.innerHTML='<div class="pulse"></div><p class="hint" style="text-align:center">Reading card…</p>';setTimeout(()=>{o.innerHTML=`<p class="hint" style="margin-top:12px">Live page, view only, no login:</p><div class="phone"><iframe src="${esc(pubLink(u))}" title="Public page"></iframe></div>`},700)}
+function shareDialog(u){const l=pubLink(u);dialog("Share your page",`<p class="hint">Anyone with this link sees your page, view only, no login. This same link is on your NFC card, and your edits show there automatically.</p><div class="field"><input id="sl" readonly value="${esc(l)}"></div><div class="row"><button class="btn primary" data-act="copy" data-v="${esc(l)}">Copy link</button><button class="btn" data-act="open-public" data-v="${esc(l)}">Open public page ↗</button></div>`)}
+
+/* ---------- events ---------- */
+document.addEventListener("submit",guard(async e=>{e.preventDefault();
+ if(e.target.id==="lf"){$("le").textContent="";try{const d=await api("/login","POST",{username:$("lu").value,password:$("lp").value});setAuth({token:d.token,role:d.role,user:d.user});render()}catch(x){$("le").textContent=x.message}}
+ if(e.target.id==="cf"){$("ce").textContent="";$("cok").classList.add("hidden");const pw=$("cp").value;if(pw!==$("cp2").value){$("ce").textContent="Passwords do not match.";return}
+  try{const u=$("cu").value.trim().toLowerCase();await api("/accounts","POST",{name:$("cn").value,username:u,password:pw});await adminView();$("cok").textContent=`Created. Give customer → username: ${u} · password: ${pw} · link: ${pubLink(u)}`;$("cok").classList.remove("hidden")}catch(x){$("ce").textContent=x.message}}}));
+
+document.addEventListener("click",guard(async e=>{const el=e.target.closest("[data-act]");if(!el)return;const act=el.dataset.act,u=el.dataset.u,i=+el.dataset.i;const admin=S&&S.role==="admin";
+ switch(act){
+  case"logout":setAuth(null);return render();
+  case"closedlg":return $("dlg").close();
+  case"open":EDITU=u;PROF=null;work=null;return render();
+  case"back":EDITU=null;PROF=null;work=null;return render();
+  case"del":if(confirm("Delete @"+u+" and their page? Cannot be undone.")){await api("/accounts/"+encodeURIComponent(u),"DELETE");render()}return;
+  case"pw":{const p=prompt("New password for @"+u+" (min 6 characters):");if(p){await api("/accounts/"+encodeURIComponent(u)+"/password","POST",{password:p});toast("Password changed")}return}
+  case"nfc":return nfcDialog(u);
+  case"tap":return doTap(u);
+  case"share":return shareDialog(S.user);
+  case"copy":{try{await navigator.clipboard.writeText(el.dataset.v);toast("Link copied")}catch{prompt("Copy link:",el.dataset.v)}return}
+  case"open-public":return void window.open(el.dataset.v,"_blank");
+  case"theme-all":return themeDialog("all");
+  case"theme-one":return themeDialog("one");
+  case"theme-apply":return applyThemeValues({font:$("tf").value,bg:$("t_bg").value,panel:$("t_panel").value,ink:$("t_ink").value,muted:$("t_muted").value,accent:$("t_accent").value,cover:$("t_cover").value});
+  case"theme-reset":return applyThemeValues(clone(DEF));
+  case"edit":work=clone(PROF);return render();
+  case"cancel":work=null;return render();
+  case"save":{collect(work);const d=await api(admin?"/accounts/"+encodeURIComponent(EDITU):"/me","PUT",{profile:work});PROF=d.profile;work=null;render();toast("Saved. Live on your link now.");return}
+  case"cover":return $("fCover").click();
+  case"avatar":return $("fAvatar").click();
+  case"s-add":collect(work);work.socials.push({name:"New social",url:"",caption:"Visit profile",image:""});return render();
+  case"s-del":collect(work);work.socials.splice(i,1);return render();
+  case"s-noimg":collect(work);work.socials[i].image="";return render();
+  case"s-img":pendingSocial=i;return $("fSoc").click();
+ }}));
+document.addEventListener("change",guard(async e=>{const f=e.target.files&&e.target.files[0];if(!f||!work)return;collect(work);
+ if(e.target.id==="fCover")work.cover=await readImg(f,900,false);else if(e.target.id==="fAvatar")work.avatar=await readImg(f,300,true);else if(e.target.id==="fSoc"&&work.socials[pendingSocial])work.socials[pendingSocial].image=await readImg(f,200,true);else return;render()}));
+render();
+
+</script>
+</body>
+</html>

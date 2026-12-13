@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+# every non-file path (example: /alex) loads the app, which shows that public page
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

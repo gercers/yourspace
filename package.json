@@ -1,0 +1,1 @@
+{"name":"yourspace-nfc","version":"1.0.0","private":true,"type":"module","description":"NFC landing pages on Netlify (Functions + Blobs)","dependencies":{"@netlify/blobs":"^11.1.13"}}
