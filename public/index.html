@@ -61,39 +61,7 @@ dialog{border:1px solid #555064;background:#1b1d27;color:var(--ink);border-radiu
 .ok{color:#9be3b7;font-size:12px;margin-top:10px;overflow-wrap:anywhere}.phone iframe{width:100%;height:100%;border:0;background:#101116}.phone{overflow:hidden}.center{text-align:center;padding:60px 20px;color:var(--muted)}
 /* Admin-only experience + NFC studio */
 .studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.studio-preview{display:grid;gap:10px}.nfc-card{position:relative;overflow:hidden;min-height:190px;aspect-ratio:1.586;border-radius:20px;padding:20px;background:var(--card-bg,#171827);color:#fff;border:1px solid #ffffff24;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 45px #0005}.nfc-card .card-mark{font-size:10px;letter-spacing:.22em;font-weight:900;color:var(--card-accent,#b9a2ff)}.nfc-card .card-title{font-size:23px;font-weight:850;letter-spacing:-.04em;line-height:1.1}.nfc-card .card-sub{font-size:9px;letter-spacing:.16em;color:#ffffffb8}.nfc-card .card-url{font-size:9px;color:#ffffffb8;overflow-wrap:anywhere}.nfc-card.mono{background:#f0eee9;color:#171717}.nfc-card.mono .card-mark,.nfc-card.mono .card-sub,.nfc-card.mono .card-url{color:#555}.nfc-card.orbit{background:radial-gradient(circle at 85% 15%,var(--card-accent) 0,transparent 35%),linear-gradient(135deg,#111827,#252044)}.nfc-card.aurora{background:radial-gradient(ellipse at 10% 0%,var(--card-accent) 0,transparent 48%),linear-gradient(135deg,var(--card-bg),#27243b)}
-.opening{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:openingFade .85s ease forwards}.opening .opening-mark{font-size:13px;letter-spacing:.28em;font-weight:900;color:var(--accent)}.opening.zoom{animation:openingZoom .95s cubic-bezier(.2,.8,.2,1) forwards}.opening.curtain:before,.opening.curtain:after{content:"";position:absolute;left:0;right:0;height:51%;background:var(--panel);animation:curtainOut .85s cubic-bezier(.7,0,.2,1) forwards}.opening.curtain:before{top:0}.opening.curtain:after{bottom:0}.opening.curtain .opening-mark{z-index:1;animation:markOut .6s ease forwards .25s}@keyframes openingFade{0%{opacity:1}70%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes openingZoom{0%{opacity:1;transform:scale(1)}65%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.18);visibility:hidden}}@keyframes curtainOut{to{transform:translateY(-105%)}}.opening.curtain:after{animation-name:curtainDown}.opening.curtain:before{animation-name:curtainOut}@keyframes curtainDown{to{transform:translateY(105%)}}
-@keyframes markOut{to{opacity:0}}
-/* Modern intro templates: Aurora Bloom, Orbit Portal, Cinematic Reveal */
-.opening{overflow:hidden;background:var(--intro-bg,#090a13);color:var(--intro-text,#fff);isolation:isolate;animation:none}
-.opening-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:28px;text-align:center;max-width:min(88vw,620px)}
-.opening-icon{width:86px;height:86px;border-radius:27px;display:grid;place-items:center;font-size:42px;color:var(--intro-text,#fff);background:linear-gradient(145deg,color-mix(in srgb,var(--intro-accent,#b9a2ff) 35%,transparent),#ffffff0a);border:1px solid color-mix(in srgb,var(--intro-accent,#b9a2ff) 65%,transparent);box-shadow:0 0 65px color-mix(in srgb,var(--intro-accent,#b9a2ff) 40%,transparent)}
-.opening-logo{width:100px;height:100px;object-fit:contain;border-radius:22px;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--intro-accent,#b9a2ff) 45%,transparent))}
-.opening-title{font-size:clamp(30px,7vw,58px);font-weight:850;letter-spacing:-.055em;line-height:1.05;color:var(--intro-text,#fff)}
-.opening-subtitle{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--intro-text,#fff) 72%,transparent)}
-.opening-sound,.opening-preview-close{position:absolute;z-index:5;bottom:24px;border:1px solid #ffffff38;background:#ffffff12;color:#fff;border-radius:99px;padding:10px 15px;font:inherit;font-size:12px;pointer-events:auto;cursor:pointer}
-.opening-sound{right:22px}.opening-preview-close{left:22px}
-.opening.aurora{background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--intro-accent) 42%,transparent),transparent 55%),radial-gradient(ellipse at 10% 10%,#345c7866,transparent 45%),var(--intro-bg,#090a13);animation:auroraExit 2.7s ease forwards}
-.opening.aurora:before,.opening.aurora:after{content:"";position:absolute;inset:-35%;z-index:1;pointer-events:none;filter:blur(30px);opacity:.7}
-.opening.aurora:before{background:conic-gradient(from 40deg,transparent 0 20%,color-mix(in srgb,var(--intro-accent) 45%,transparent) 30%,transparent 48%);animation:auroraDrift 5s ease-in-out infinite alternate}
-.opening.aurora:after{background:radial-gradient(ellipse at 50% 50%,transparent 28%,color-mix(in srgb,var(--intro-accent) 18%,transparent) 62%,transparent 72%);animation:auroraPulse 2s ease-in-out infinite alternate}
-.opening.orbit{background:radial-gradient(circle at center,color-mix(in srgb,var(--intro-accent) 20%,var(--intro-bg)) 0,var(--intro-bg) 65%);animation:orbitExit 2.7s ease forwards}
-.opening.orbit:before,.opening.orbit:after{content:"";position:absolute;width:min(72vw,440px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--intro-accent) 80%,transparent);border-radius:50%;box-shadow:0 0 35px color-mix(in srgb,var(--intro-accent) 28%,transparent),inset 0 0 35px color-mix(in srgb,var(--intro-accent) 18%,transparent);animation:orbitSpin 7s linear infinite}
-.opening.orbit:after{width:min(94vw,580px);transform:rotateX(68deg);animation:orbitSpin 10s linear infinite reverse;opacity:.55}
-.opening.cinematic{background:var(--intro-bg,#090a13);animation:cinematicExit 2.7s cubic-bezier(.7,0,.2,1) forwards}
-.opening.cinematic:before,.opening.cinematic:after{content:"";position:absolute;left:0;right:0;height:51%;z-index:2;background:linear-gradient(110deg,#111,var(--intro-accent),#171323);animation:cinematicTop 1.15s cubic-bezier(.7,0,.2,1) 1.15s forwards}
-.opening.cinematic:before{top:0}.opening.cinematic:after{bottom:0;animation-name:cinematicBottom}
-.opening.cinematic .opening-content{animation:cinematicText 2.7s ease forwards}
-.opening.fade{animation:openingFade 1.55s ease forwards}.opening.zoom{animation:openingZoom 1.55s cubic-bezier(.2,.8,.2,1) forwards}.opening.curtain{animation:none}
-@keyframes auroraDrift{from{transform:rotate(-12deg) translateX(-5%)}to{transform:rotate(18deg) translateX(6%)}}
-@keyframes auroraPulse{from{transform:scale(.85);opacity:.3}to{transform:scale(1.15);opacity:.8}}
-@keyframes auroraExit{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@keyframes orbitSpin{to{rotate:360deg}}
-@keyframes orbitExit{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@keyframes cinematicTop{to{transform:translateY(-105%)}}
-@keyframes cinematicBottom{to{transform:translateY(105%)}}
-@keyframes cinematicText{0%{opacity:0;transform:translateY(18px)}25%,72%{opacity:1;transform:translateY(0)}100%{opacity:0}}
-@keyframes cinematicExit{0%,80%{background:var(--intro-bg)}100%{background:transparent}}
-@media(max-width:520px){.studio-grid{grid-template-columns:1fr}.nfc-card{min-height:170px}}
+.opening{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:openingFade .85s ease forwards}.opening .opening-mark{font-size:13px;letter-spacing:.28em;font-weight:900;color:var(--accent)}.opening.zoom{animation:openingZoom .95s cubic-bezier(.2,.8,.2,1) forwards}.opening.curtain:before,.opening.curtain:after{content:"";position:absolute;left:0;right:0;height:51%;background:var(--panel);animation:curtainOut .85s cubic-bezier(.7,0,.2,1) forwards}.opening.curtain:before{top:0}.opening.curtain:after{bottom:0}.opening.curtain .opening-mark{z-index:1;animation:markOut .6s ease forwards .25s}@keyframes openingFade{0%{opacity:1}70%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes openingZoom{0%{opacity:1;transform:scale(1)}65%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.18);visibility:hidden}}@keyframes curtainOut{to{transform:translateY(-105%)}}.opening.curtain:after{animation-name:curtainDown}.opening.curtain:before{animation-name:curtainOut}@keyframes curtainDown{to{transform:translateY(105%)}}@keyframes markOut{to{opacity:0}}@media(max-width:520px){.studio-grid{grid-template-columns:1fr}.nfc-card{min-height:170px}}
 
 /* Rich profile layouts, editable details, and photo journal */
 .page{transition:max-width .3s ease}.page.width-wide{width:min(100%,820px)}
@@ -168,44 +136,33 @@ dialog{border:1px solid #555064;background:#1b1d27;color:var(--ink);border-radiu
 @keyframes cinemaTitle{0%{opacity:0;letter-spacing:.3em;filter:blur(10px);transform:translateY(15px)}45%{opacity:1;filter:blur(0)}100%{letter-spacing:-.02em;opacity:1;transform:translateY(0)}}
 @keyframes openingFade{0%,68%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes openingZoom{0%{opacity:1;transform:scale(1)}65%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.18);visibility:hidden}}
-@keyframes curtainOut{to{transform:translateY(-105%)}}@keyframes curtainDown{to{transform:translateY(105%)}}
-@keyframes markOut{to{opacity:0}}
-/* Modern intro templates: Aurora Bloom, Orbit Portal, Cinematic Reveal */
-.opening{overflow:hidden;background:var(--intro-bg,#090a13);color:var(--intro-text,#fff);isolation:isolate;animation:none}
-.opening-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:28px;text-align:center;max-width:min(88vw,620px)}
-.opening-icon{width:86px;height:86px;border-radius:27px;display:grid;place-items:center;font-size:42px;color:var(--intro-text,#fff);background:linear-gradient(145deg,color-mix(in srgb,var(--intro-accent,#b9a2ff) 35%,transparent),#ffffff0a);border:1px solid color-mix(in srgb,var(--intro-accent,#b9a2ff) 65%,transparent);box-shadow:0 0 65px color-mix(in srgb,var(--intro-accent,#b9a2ff) 40%,transparent)}
-.opening-logo{width:100px;height:100px;object-fit:contain;border-radius:22px;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--intro-accent,#b9a2ff) 45%,transparent))}
-.opening-title{font-size:clamp(30px,7vw,58px);font-weight:850;letter-spacing:-.055em;line-height:1.05;color:var(--intro-text,#fff)}
-.opening-subtitle{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--intro-text,#fff) 72%,transparent)}
-.opening-sound,.opening-preview-close{position:absolute;z-index:5;bottom:24px;border:1px solid #ffffff38;background:#ffffff12;color:#fff;border-radius:99px;padding:10px 15px;font:inherit;font-size:12px;pointer-events:auto;cursor:pointer}
-.opening-sound{right:22px}.opening-preview-close{left:22px}
-.opening.aurora{background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--intro-accent) 42%,transparent),transparent 55%),radial-gradient(ellipse at 10% 10%,#345c7866,transparent 45%),var(--intro-bg,#090a13);animation:auroraExit 2.7s ease forwards}
-.opening.aurora:before,.opening.aurora:after{content:"";position:absolute;inset:-35%;z-index:1;pointer-events:none;filter:blur(30px);opacity:.7}
-.opening.aurora:before{background:conic-gradient(from 40deg,transparent 0 20%,color-mix(in srgb,var(--intro-accent) 45%,transparent) 30%,transparent 48%);animation:auroraDrift 5s ease-in-out infinite alternate}
-.opening.aurora:after{background:radial-gradient(ellipse at 50% 50%,transparent 28%,color-mix(in srgb,var(--intro-accent) 18%,transparent) 62%,transparent 72%);animation:auroraPulse 2s ease-in-out infinite alternate}
-.opening.orbit{background:radial-gradient(circle at center,color-mix(in srgb,var(--intro-accent) 20%,var(--intro-bg)) 0,var(--intro-bg) 65%);animation:orbitExit 2.7s ease forwards}
-.opening.orbit:before,.opening.orbit:after{content:"";position:absolute;width:min(72vw,440px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--intro-accent) 80%,transparent);border-radius:50%;box-shadow:0 0 35px color-mix(in srgb,var(--intro-accent) 28%,transparent),inset 0 0 35px color-mix(in srgb,var(--intro-accent) 18%,transparent);animation:orbitSpin 7s linear infinite}
-.opening.orbit:after{width:min(94vw,580px);transform:rotateX(68deg);animation:orbitSpin 10s linear infinite reverse;opacity:.55}
-.opening.cinematic{background:var(--intro-bg,#090a13);animation:cinematicExit 2.7s cubic-bezier(.7,0,.2,1) forwards}
-.opening.cinematic:before,.opening.cinematic:after{content:"";position:absolute;left:0;right:0;height:51%;z-index:2;background:linear-gradient(110deg,#111,var(--intro-accent),#171323);animation:cinematicTop 1.15s cubic-bezier(.7,0,.2,1) 1.15s forwards}
-.opening.cinematic:before{top:0}.opening.cinematic:after{bottom:0;animation-name:cinematicBottom}
-.opening.cinematic .opening-content{animation:cinematicText 2.7s ease forwards}
-.opening.fade{animation:openingFade 1.55s ease forwards}.opening.zoom{animation:openingZoom 1.55s cubic-bezier(.2,.8,.2,1) forwards}.opening.curtain{animation:none}
-@keyframes auroraDrift{from{transform:rotate(-12deg) translateX(-5%)}to{transform:rotate(18deg) translateX(6%)}}
-@keyframes auroraPulse{from{transform:scale(.85);opacity:.3}to{transform:scale(1.15);opacity:.8}}
-@keyframes auroraExit{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@keyframes orbitSpin{to{rotate:360deg}}
-@keyframes orbitExit{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
-@keyframes cinematicTop{to{transform:translateY(-105%)}}
-@keyframes cinematicBottom{to{transform:translateY(105%)}}
-@keyframes cinematicText{0%{opacity:0;transform:translateY(18px)}25%,72%{opacity:1;transform:translateY(0)}100%{opacity:0}}
-@keyframes cinematicExit{0%,80%{background:var(--intro-bg)}100%{background:transparent}}
-
+@keyframes curtainOut{to{transform:translateY(-105%)}}@keyframes curtainDown{to{transform:translateY(105%)}}@keyframes markOut{to{opacity:0}}
 @media(max-width:540px){.opening-logo{width:78px;height:78px;border-radius:23px}.opening-icon{width:76px;height:76px;border-radius:22px;font-size:34px}.opening-sound,.opening-preview-close{top:12px}.opening-sound{right:12px}.opening-preview-close{left:12px}.nfc-card{min-height:155px;padding:16px}.nfc-card .card-title{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.opening,.opening *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
 
 .studio-section h3{font-size:15px;margin:0 0 5px;letter-spacing:-.02em}.studio-section .hint{margin:0 0 12px}.studio-rule{border:0;border-top:1px solid var(--line);margin:20px 0}.intro-logo-preview{height:120px;border:1px dashed #51496b;border-radius:18px;display:grid;place-items:center;margin:10px 0 14px;background:radial-gradient(circle at 50% 30%,#b9a2ff20,transparent 60%),#11131a}.intro-logo-preview img{width:74px;height:74px;object-fit:cover;border-radius:22px;box-shadow:0 8px 28px #b9a2ff44}.intro-logo-preview span{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:#b9a2ff22;border:1px solid #b9a2ff88;color:#eee6ff;font-size:32px}.sound-option{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+
+
+/* Landing page motion system: subtle, accessible, independent of intro splash */
+#publicPage{animation:pageArrive .8s cubic-bezier(.2,.75,.25,1) both}
+#publicPage .brand{animation:brandArrive .7s .12s both}
+#publicPage section:not(.cover){opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1)}
+#publicPage section.motion-visible{opacity:1;transform:none}
+#publicPage .cover{overflow:hidden;position:relative}
+#publicPage .cover img{transform:scale(1.035);animation:coverDrift 12s ease-in-out infinite alternate}
+#publicPage .avatar{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
+#publicPage .avatar:hover{transform:translateY(-6px) rotate(-3deg) scale(1.035);box-shadow:0 18px 48px color-mix(in srgb,var(--accent) 38%,transparent)}
+#publicPage .social-card,#publicPage .box,#publicPage .fact-card,#publicPage .feed-card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+#publicPage .social-card:hover,#publicPage .box:hover,#publicPage .fact-card:hover,#publicPage .feed-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #0003}
+#publicPage .feed-photo img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+#publicPage .feed-card:hover .feed-photo img{transform:scale(1.055)}
+#publicPage .section .kicker{animation:kickerGlow 4s ease-in-out infinite alternate}
+@keyframes pageArrive{from{opacity:0}to{opacity:1}}
+@keyframes brandArrive{from{opacity:0;transform:translateY(-10px);letter-spacing:.3em}to{opacity:1;transform:none;letter-spacing:normal}}
+@keyframes coverDrift{from{transform:scale(1.035) translateY(0)}to{transform:scale(1.09) translateY(-1.5%)}}
+@keyframes kickerGlow{from{text-shadow:0 0 0 transparent}to{text-shadow:0 0 18px color-mix(in srgb,var(--accent) 40%,transparent)}}
+@media(prefers-reduced-motion:reduce){#publicPage,#publicPage *{animation:none!important;transition:none!important;scroll-behavior:auto!important}#publicPage section:not(.cover){opacity:1;transform:none}}
 
 </style>
 </head>
@@ -286,7 +243,7 @@ async function publicView(u){const app=$("app");applyTheme(DEF);app.innerHTML='<
  if(!r||!r.ok){app.innerHTML='<div class="auth-wrap"><div class="card"><div class="logo">YOURSPACE</div><h1>Page not found</h1><p class="sub">This link does not exist.</p></div></div>';return}
  const {profile}=await r.json();applyTheme(profile.theme);document.title=profile.name+" | YourSpace";
  app.innerHTML=`<div class="${`page design-${profile.design?.style||"glass"} width-${profile.design?.width||"standard"} hero-${profile.design?.hero||"cover"}`}" id="publicPage"><div class="brand" style="padding:5px 2px 17px">YOURSPACE <span class="dim">/ PERSONAL</span></div>${buildPage(profile,false)}</div>`;
- const experience=profile.experience||{};const animation=experience.animation||"aurora";if(animation!=="none"){const splash=document.createElement("div");splash.className="opening "+animation;splash.style.setProperty("--intro-bg",experience.background||"#090a13");splash.style.setProperty("--intro-accent",experience.accent||"#b9a2ff");splash.style.setProperty("--intro-text",experience.textColor||"#ffffff");splash.innerHTML=openingMarkup(experience,profile.name,false);document.body.appendChild(splash);const duration=animation==="fade"||animation==="zoom"||animation==="curtain"?1550:2700;setTimeout(()=>splash.remove(),duration)} }
+ const experience=profile.experience||{};initLandingMotion();playOpening(experience,profile.name); }
 
 async function adminView(){const {accounts}=await api("/accounts");
  $("app").innerHTML=`<div class="admin-shell"><header class="admin-head"><div><div class="logo">YOURSPACE / CONTROL PANEL</div><h1>Admin dashboard</h1><p>Create customer accounts, design their pages, then write their link to the NFC card.</p></div><div class="row"><button class="btn" data-act="theme-all">Customization (all pages)</button><button class="btn" data-act="logout">Log out</button></div></header>
@@ -333,6 +290,32 @@ function studioDialog(){if(!S||S.role!=="admin")return;const d=PROF.cardDesign||
  <div class="cols"><div class="field"><label>Card background</label><input id="cardBg" type="color" value="${esc(d.background||"#171827")}"></div><div class="field"><label>Accent color</label><input id="cardAccent" type="color" value="${esc(d.accent||"#b9a2ff")}"></div><div class="field"><label>Card text color</label><input id="cardTextColor" type="color" value="${esc(d.textColor||"#ffffff")}"></div></div>
  <div class="studio-preview"><div><div class="hint">FRONT PREVIEW</div><div id="frontPreview">${cardMarkup({...d,frontTemplate:d.frontTemplate||d.template||"aurora"},"front",EDITU)}</div></div><div><div class="hint">BACK PREVIEW</div><div id="backPreview">${cardMarkup({...d,backTemplate:d.backTemplate||(d.template==="aurora"?"mono":d.template)||"mono"},"back",EDITU)}</div></div></div><button class="btn primary full" style="margin-top:15px" data-act="studio-save">Save studio settings</button></div>`)}
 
+function playOpening(x={},fallbackName=""){
+ const animation=String(x.animation||"aurora");
+ if(animation==="none"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const allowed=["aurora","orbit","cinematic","fade","zoom","curtain"];
+ const style=allowed.includes(animation)?animation:"aurora";
+ const splash=document.createElement("div");splash.className="opening "+style;
+ splash.style.setProperty("--intro-bg",x.background||"#090a13");splash.style.setProperty("--intro-accent",x.accent||"#b9a2ff");splash.style.setProperty("--intro-text",x.textColor||"#ffffff");
+ splash.innerHTML=openingMarkup(x,fallbackName,false);document.body.appendChild(splash);
+ const duration={aurora:2450,orbit:2500,cinematic:2550,fade:1450,zoom:1550,curtain:1550}[style];
+ window.setTimeout(()=>splash.remove(),duration+180);
+}
+function initLandingMotion(){
+ const root=$("publicPage");if(!root)return;
+ const sections=[...root.querySelectorAll("section:not(.cover)")];
+ if(!("IntersectionObserver" in window)){sections.forEach(el=>el.classList.add("motion-visible"));return}
+ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("motion-visible");observer.unobserve(entry.target)}})},{threshold:.08,rootMargin:"0px 0px -35px 0px"});
+ sections.forEach((el,i)=>{el.style.transitionDelay=Math.min(i%3,2)*90+"ms";observer.observe(el)});
+}
+function previewAnimation(){
+ if(!S||S.role!=="admin")return;
+ const x=experienceDraftFromForm(),dlg=$("previewDlg");
+ const style=["aurora","orbit","cinematic","fade","zoom","curtain"].includes(x.animation)?x.animation:"aurora";
+ dlg.innerHTML=`<div class="opening ${style}" id="introPreview" style="--intro-bg:${esc(x.background)};--intro-accent:${esc(x.accent)};--intro-text:${esc(x.textColor)}">${openingMarkup(x,PROF?.name||"YOURSPACE",true)}</div>`;
+ dlg.showModal();const timer=window.setTimeout(()=>{if(dlg.open)dlg.close()},2900);
+ dlg.addEventListener("close",()=>{clearTimeout(timer);dlg.innerHTML=""},{once:true});
+}
 function experienceDraftFromForm(){return {animation:$ ("animPick").value,sound:$ ("soundPick").checked,title:$ ("introTitle").value.trim(),subtitle:$ ("introSubtitle").value.trim(),icon:$ ("introIcon").value.trim()||"✦",logo:introLogoDraft,background:$ ("introBg").value,accent:$ ("introAccent").value,textColor:$ ("introTextColor").value}}
 function openingMarkup(x={},fallbackName="",preview=false){const logo=x.logo?`<img class="opening-logo" src="${esc(x.logo)}" alt="Logo">`:`<div class="opening-icon">${esc(x.icon||"✦")}</div>`;const title=x.title||fallbackName||"YOUR SPACE",subtitle=x.subtitle||"A LITTLE SPACE ABOUT ME";return `${preview?'<button class="opening-preview-close" data-act="close-opening-preview">Close preview</button>':''}<div class="opening-content">${logo}<div class="opening-title">${esc(title)}</div><div class="opening-subtitle">${esc(subtitle)}</div></div>${x.sound?'<button class="opening-sound" data-act="opening-sound">Sound · tap to play</button>':''}`}
 function playIntroSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=new AC();const notes=[523.25,659.25,783.99];notes.forEach((hz,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=hz;gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.12);gain.gain.exponentialRampToValueAtTime(.045,ctx.currentTime+i*.12+.025);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.12+.22);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+i*.12);osc.stop(ctx.currentTime+i*.12+.24)});setTimeout(()=>ctx.close(),900)}catch{}}
