@@ -53,6 +53,8 @@ export function blankProfile(name, theme = DEF_THEME) {
     features: [{ t: "Creative projects", d: "Ideas, experiments, and things I love making." }, { t: "Music", d: "Soundtrack to everyday life." }, { t: "Exploring", d: "New places and new perspectives." }],
     socials: [{ name: "Facebook", url: "https://facebook.com/yourname", caption: "Follow along", image: "" }, { name: "Instagram", url: "https://instagram.com/yourname", caption: "Life in frames", image: "" }, { name: "TikTok", url: "https://tiktok.com/@yourname", caption: "Watch more", image: "" }],
     theme: cleanTheme(theme),
+    experience: { animation: "fade", sound: false },
+    cardDesign: { template: "aurora", frontTitle: str(name, 40), frontSubtitle: "TAP TO CONNECT", backTitle: "YOURSPACE", backText: "Scan or tap to open my page", background: "#171827", accent: "#b9a2ff" },
   };
 }
 export function cleanContent(p, existing) {
@@ -65,6 +67,8 @@ export function cleanContent(p, existing) {
     features: [0, 1, 2].map((i) => ({ t: str(feats[i]?.t, 60), d: str(feats[i]?.d, 200) })),
     socials: (Array.isArray(p.socials) ? p.socials : []).slice(0, 12).map((s) => ({ name: str(s?.name, 40), url: url(s?.url), caption: str(s?.caption, 60), image: img(s?.image) })),
     theme: existing.theme, // customers can never change design
+    experience: existing.experience || { animation: "fade", sound: false },
+    cardDesign: existing.cardDesign || blankProfile(p.name, existing.theme).cardDesign, // admin-only design preserved for customers
   };
 }
 
@@ -157,7 +161,11 @@ export function createHandler({ store, env }) {
       if (m === "GET") return json({ username: a.username, profile: a.profile });
       if (m === "PUT") {
         const theme = cleanTheme(body?.profile?.theme, a.profile.theme);
-        a.profile = { ...cleanContent(body?.profile, a.profile), theme };
+        const old = a.profile;
+        const experience = { animation: ["fade", "zoom", "curtain"].includes(body?.profile?.experience?.animation) ? body.profile.experience.animation : (old.experience?.animation || "fade"), sound: body?.profile?.experience?.sound === true };
+        const cd = body?.profile?.cardDesign || old.cardDesign || {};
+        const cardDesign = { template: ["aurora", "mono", "orbit"].includes(cd.template) ? cd.template : "aurora", frontTitle: str(cd.frontTitle, 40) || old.name, frontSubtitle: str(cd.frontSubtitle, 50), backTitle: str(cd.backTitle, 40), backText: str(cd.backText, 100), background: color(cd.background, "#171827"), accent: color(cd.accent, "#b9a2ff") };
+        a.profile = { ...cleanContent(body?.profile, a.profile), theme, experience, cardDesign };
         await putAcct(a); return json({ profile: a.profile });
       }
       if (m === "DELETE") { await store.delete("acct:" + a.username); return json({ ok: true }); }

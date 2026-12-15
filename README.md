@@ -40,3 +40,10 @@ Netlify: Domain management > Add domain. Use this domain for NFC links, never th
 - Customers can never change design; server enforces it.
 - Server checks and limits all saved data (link types, image size, text length).
 - Admin cannot read customer passwords, only reset them.
+
+## Admin design studio (added)
+- Open a customer account in Admin dashboard, then choose **Experience + NFC Studio**.
+- Landing intro templates: Soft fade, Focus zoom, Split curtain. Optional short sound cue can be enabled; browsers may block sound until a user gesture.
+- NFC artwork templates: Aurora gradient, Minimal monochrome, Orbit glow. Edit front title/subtitle, back title/message, background and accent colors.
+- NFC preview shows both sides. The NFC chip still stores the customer's page URL; artwork is a visual/print design and does not write the chip.
+- Studio settings are saved per customer profile. Only admin API routes can change them; customer profile saves preserve these settings and cannot overwrite them.
