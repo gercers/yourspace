@@ -51,6 +51,9 @@ export function blankProfile(name, theme = DEF_THEME) {
     status: "Open to new connections", about: "This is your space to share your story in your own words.", chips: ["Creative", "Curious", "Always learning"],
     avatar: "", cover: "", email: "",
     features: [{ t: "Creative projects", d: "Ideas, experiments, and things I love making." }, { t: "Music", d: "Soundtrack to everyday life." }, { t: "Exploring", d: "New places and new perspectives." }],
+    details: [{ label: "What I do", value: "Add your work, study, or passion." }, { label: "Currently into", value: "Add hobbies, interests, or current goals." }, { label: "A fun fact", value: "Share something people might not guess." }],
+    feed: [],
+    design: { style: "glass", width: "standard", hero: "cover" },
     socials: [{ name: "Facebook", url: "https://facebook.com/yourname", caption: "Follow along", image: "" }, { name: "Instagram", url: "https://instagram.com/yourname", caption: "Life in frames", image: "" }, { name: "TikTok", url: "https://tiktok.com/@yourname", caption: "Watch more", image: "" }],
     theme: cleanTheme(theme),
     experience: { animation: "fade", sound: false },
@@ -60,13 +63,18 @@ export function blankProfile(name, theme = DEF_THEME) {
 export function cleanContent(p, existing) {
   p = p && typeof p === "object" ? p : {};
   const feats = Array.isArray(p.features) ? p.features : [];
+  const details = Array.isArray(p.details) ? p.details : [];
+  const feed = Array.isArray(p.feed) ? p.feed : [];
   return {
     name: str(p.name, 80), role: str(p.role, 120), bio: str(p.bio, 400), status: str(p.status, 80), about: str(p.about, 1200),
     chips: (Array.isArray(p.chips) ? p.chips : []).slice(0, 8).map((c) => str(c, 30)).filter(Boolean),
     avatar: img(p.avatar), cover: img(p.cover), email: /^[^\s@<>"]{1,64}@[^\s@<>"]{1,200}$/.test(str(p.email, 120)) ? str(p.email, 120) : "",
-    features: [0, 1, 2].map((i) => ({ t: str(feats[i]?.t, 60), d: str(feats[i]?.d, 200) })),
+    features: feats.slice(0, 6).map((f) => ({ t: str(f?.t, 60), d: str(f?.d, 200) })),
+    details: details.slice(0, 10).map((d) => ({ label: str(d?.label, 40), value: str(d?.value, 180) })).filter((d) => d.label || d.value),
+    feed: feed.slice(0, 6).map((f) => ({ title: str(f?.title, 70), caption: str(f?.caption, 240), image: img(f?.image), date: str(f?.date, 30) })).filter((f) => f.title || f.caption || f.image),
     socials: (Array.isArray(p.socials) ? p.socials : []).slice(0, 12).map((s) => ({ name: str(s?.name, 40), url: url(s?.url), caption: str(s?.caption, 60), image: img(s?.image) })),
     theme: existing.theme, // customers can never change design
+    design: existing.design || { style: "glass", width: "standard", hero: "cover" }, // admin-only layout preserved for customers
     experience: existing.experience || { animation: "fade", sound: false },
     cardDesign: existing.cardDesign || blankProfile(p.name, existing.theme).cardDesign, // admin-only design preserved for customers
   };
@@ -162,10 +170,12 @@ export function createHandler({ store, env }) {
       if (m === "PUT") {
         const theme = cleanTheme(body?.profile?.theme, a.profile.theme);
         const old = a.profile;
-        const experience = { animation: ["fade", "zoom", "curtain"].includes(body?.profile?.experience?.animation) ? body.profile.experience.animation : (old.experience?.animation || "fade"), sound: body?.profile?.experience?.sound === true };
+        const experience = { animation: ["fade", "zoom", "curtain", "aurora", "orbit", "cinematic", "none"].includes(body?.profile?.experience?.animation) ? body.profile.experience.animation : (old.experience?.animation || "fade"), sound: body?.profile?.experience?.sound === true };
+        const rawDesign = body?.profile?.design || old.design || {};
+        const design = { style: ["glass", "editorial", "neon"].includes(rawDesign.style) ? rawDesign.style : "glass", width: ["standard", "wide"].includes(rawDesign.width) ? rawDesign.width : "standard", hero: ["cover", "minimal", "split"].includes(rawDesign.hero) ? rawDesign.hero : "cover" };
         const cd = body?.profile?.cardDesign || old.cardDesign || {};
         const cardDesign = { template: ["aurora", "mono", "orbit"].includes(cd.template) ? cd.template : "aurora", frontTitle: str(cd.frontTitle, 40) || old.name, frontSubtitle: str(cd.frontSubtitle, 50), backTitle: str(cd.backTitle, 40), backText: str(cd.backText, 100), background: color(cd.background, "#171827"), accent: color(cd.accent, "#b9a2ff") };
-        a.profile = { ...cleanContent(body?.profile, a.profile), theme, experience, cardDesign };
+        a.profile = { ...cleanContent(body?.profile, a.profile), theme, design, experience, cardDesign };
         await putAcct(a); return json({ profile: a.profile });
       }
       if (m === "DELETE") { await store.delete("acct:" + a.username); return json({ ok: true }); }

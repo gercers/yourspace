@@ -41,9 +41,13 @@ Netlify: Domain management > Add domain. Use this domain for NFC links, never th
 - Server checks and limits all saved data (link types, image size, text length).
 - Admin cannot read customer passwords, only reset them.
 
-## Admin design studio (added)
-- Open a customer account in Admin dashboard, then choose **Experience + NFC Studio**.
-- Landing intro templates: Soft fade, Focus zoom, Split curtain. Optional short sound cue can be enabled; browsers may block sound until a user gesture.
-- NFC artwork templates: Aurora gradient, Minimal monochrome, Orbit glow. Edit front title/subtitle, back title/message, background and accent colors.
+## Expanded profile editor + Admin design studio
+- Customers can edit their introduction, profile photo, cover photo, social links, interest cards, and up to 10 personal-detail cards (work, study, location, languages, hobbies, goals, fun facts, etc.).
+- Customers can add up to 6 photo-journal posts with title, caption, date, and image. Photos are resized and compressed before saving.
+- Admin can open a customer account and choose **Experience + Design Studio**.
+- Admin-only page styles: Glass / premium, Editorial / magazine, Neon / creator; choose standard or wide page width and cover, minimal, or split header layout.
+- Admin-only quick color systems: Midnight, Ocean, Rose, Paper, and Forest, plus manual colors and font selection.
+- Opening animation templates: Aurora bloom, Orbit portal, and Cinematic reveal; classic fade, zoom, and curtain remain available. Admin can preview the selected effect. Optional short sound cue can be enabled; browsers may block sound until a user gesture.
+- NFC artwork templates remain Aurora gradient, Minimal monochrome, and Orbit glow. Edit front title/subtitle, back title/message, background and accent colors.
 - NFC preview shows both sides. The NFC chip still stores the customer's page URL; artwork is a visual/print design and does not write the chip.
-- Studio settings are saved per customer profile. Only admin API routes can change them; customer profile saves preserve these settings and cannot overwrite them.
+- Admin-only style, theme, animation, and NFC settings are enforced server-side. Customer profile saves can change personal content and photo posts, but preserve admin-only design settings.
