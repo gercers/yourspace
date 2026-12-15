@@ -61,7 +61,39 @@ dialog{border:1px solid #555064;background:#1b1d27;color:var(--ink);border-radiu
 .ok{color:#9be3b7;font-size:12px;margin-top:10px;overflow-wrap:anywhere}.phone iframe{width:100%;height:100%;border:0;background:#101116}.phone{overflow:hidden}.center{text-align:center;padding:60px 20px;color:var(--muted)}
 /* Admin-only experience + NFC studio */
 .studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.studio-preview{display:grid;gap:10px}.nfc-card{position:relative;overflow:hidden;min-height:190px;aspect-ratio:1.586;border-radius:20px;padding:20px;background:var(--card-bg,#171827);color:#fff;border:1px solid #ffffff24;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 45px #0005}.nfc-card .card-mark{font-size:10px;letter-spacing:.22em;font-weight:900;color:var(--card-accent,#b9a2ff)}.nfc-card .card-title{font-size:23px;font-weight:850;letter-spacing:-.04em;line-height:1.1}.nfc-card .card-sub{font-size:9px;letter-spacing:.16em;color:#ffffffb8}.nfc-card .card-url{font-size:9px;color:#ffffffb8;overflow-wrap:anywhere}.nfc-card.mono{background:#f0eee9;color:#171717}.nfc-card.mono .card-mark,.nfc-card.mono .card-sub,.nfc-card.mono .card-url{color:#555}.nfc-card.orbit{background:radial-gradient(circle at 85% 15%,var(--card-accent) 0,transparent 35%),linear-gradient(135deg,#111827,#252044)}.nfc-card.aurora{background:radial-gradient(ellipse at 10% 0%,var(--card-accent) 0,transparent 48%),linear-gradient(135deg,var(--card-bg),#27243b)}
-.opening{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:openingFade .85s ease forwards}.opening .opening-mark{font-size:13px;letter-spacing:.28em;font-weight:900;color:var(--accent)}.opening.zoom{animation:openingZoom .95s cubic-bezier(.2,.8,.2,1) forwards}.opening.curtain:before,.opening.curtain:after{content:"";position:absolute;left:0;right:0;height:51%;background:var(--panel);animation:curtainOut .85s cubic-bezier(.7,0,.2,1) forwards}.opening.curtain:before{top:0}.opening.curtain:after{bottom:0}.opening.curtain .opening-mark{z-index:1;animation:markOut .6s ease forwards .25s}@keyframes openingFade{0%{opacity:1}70%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes openingZoom{0%{opacity:1;transform:scale(1)}65%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.18);visibility:hidden}}@keyframes curtainOut{to{transform:translateY(-105%)}}.opening.curtain:after{animation-name:curtainDown}.opening.curtain:before{animation-name:curtainOut}@keyframes curtainDown{to{transform:translateY(105%)}}@keyframes markOut{to{opacity:0}}@media(max-width:520px){.studio-grid{grid-template-columns:1fr}.nfc-card{min-height:170px}}
+.opening{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:openingFade .85s ease forwards}.opening .opening-mark{font-size:13px;letter-spacing:.28em;font-weight:900;color:var(--accent)}.opening.zoom{animation:openingZoom .95s cubic-bezier(.2,.8,.2,1) forwards}.opening.curtain:before,.opening.curtain:after{content:"";position:absolute;left:0;right:0;height:51%;background:var(--panel);animation:curtainOut .85s cubic-bezier(.7,0,.2,1) forwards}.opening.curtain:before{top:0}.opening.curtain:after{bottom:0}.opening.curtain .opening-mark{z-index:1;animation:markOut .6s ease forwards .25s}@keyframes openingFade{0%{opacity:1}70%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes openingZoom{0%{opacity:1;transform:scale(1)}65%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.18);visibility:hidden}}@keyframes curtainOut{to{transform:translateY(-105%)}}.opening.curtain:after{animation-name:curtainDown}.opening.curtain:before{animation-name:curtainOut}@keyframes curtainDown{to{transform:translateY(105%)}}
+@keyframes markOut{to{opacity:0}}
+/* Modern intro templates: Aurora Bloom, Orbit Portal, Cinematic Reveal */
+.opening{overflow:hidden;background:var(--intro-bg,#090a13);color:var(--intro-text,#fff);isolation:isolate;animation:none}
+.opening-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:28px;text-align:center;max-width:min(88vw,620px)}
+.opening-icon{width:86px;height:86px;border-radius:27px;display:grid;place-items:center;font-size:42px;color:var(--intro-text,#fff);background:linear-gradient(145deg,color-mix(in srgb,var(--intro-accent,#b9a2ff) 35%,transparent),#ffffff0a);border:1px solid color-mix(in srgb,var(--intro-accent,#b9a2ff) 65%,transparent);box-shadow:0 0 65px color-mix(in srgb,var(--intro-accent,#b9a2ff) 40%,transparent)}
+.opening-logo{width:100px;height:100px;object-fit:contain;border-radius:22px;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--intro-accent,#b9a2ff) 45%,transparent))}
+.opening-title{font-size:clamp(30px,7vw,58px);font-weight:850;letter-spacing:-.055em;line-height:1.05;color:var(--intro-text,#fff)}
+.opening-subtitle{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--intro-text,#fff) 72%,transparent)}
+.opening-sound,.opening-preview-close{position:absolute;z-index:5;bottom:24px;border:1px solid #ffffff38;background:#ffffff12;color:#fff;border-radius:99px;padding:10px 15px;font:inherit;font-size:12px;pointer-events:auto;cursor:pointer}
+.opening-sound{right:22px}.opening-preview-close{left:22px}
+.opening.aurora{background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--intro-accent) 42%,transparent),transparent 55%),radial-gradient(ellipse at 10% 10%,#345c7866,transparent 45%),var(--intro-bg,#090a13);animation:auroraExit 2.7s ease forwards}
+.opening.aurora:before,.opening.aurora:after{content:"";position:absolute;inset:-35%;z-index:1;pointer-events:none;filter:blur(30px);opacity:.7}
+.opening.aurora:before{background:conic-gradient(from 40deg,transparent 0 20%,color-mix(in srgb,var(--intro-accent) 45%,transparent) 30%,transparent 48%);animation:auroraDrift 5s ease-in-out infinite alternate}
+.opening.aurora:after{background:radial-gradient(ellipse at 50% 50%,transparent 28%,color-mix(in srgb,var(--intro-accent) 18%,transparent) 62%,transparent 72%);animation:auroraPulse 2s ease-in-out infinite alternate}
+.opening.orbit{background:radial-gradient(circle at center,color-mix(in srgb,var(--intro-accent) 20%,var(--intro-bg)) 0,var(--intro-bg) 65%);animation:orbitExit 2.7s ease forwards}
+.opening.orbit:before,.opening.orbit:after{content:"";position:absolute;width:min(72vw,440px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--intro-accent) 80%,transparent);border-radius:50%;box-shadow:0 0 35px color-mix(in srgb,var(--intro-accent) 28%,transparent),inset 0 0 35px color-mix(in srgb,var(--intro-accent) 18%,transparent);animation:orbitSpin 7s linear infinite}
+.opening.orbit:after{width:min(94vw,580px);transform:rotateX(68deg);animation:orbitSpin 10s linear infinite reverse;opacity:.55}
+.opening.cinematic{background:var(--intro-bg,#090a13);animation:cinematicExit 2.7s cubic-bezier(.7,0,.2,1) forwards}
+.opening.cinematic:before,.opening.cinematic:after{content:"";position:absolute;left:0;right:0;height:51%;z-index:2;background:linear-gradient(110deg,#111,var(--intro-accent),#171323);animation:cinematicTop 1.15s cubic-bezier(.7,0,.2,1) 1.15s forwards}
+.opening.cinematic:before{top:0}.opening.cinematic:after{bottom:0;animation-name:cinematicBottom}
+.opening.cinematic .opening-content{animation:cinematicText 2.7s ease forwards}
+.opening.fade{animation:openingFade 1.55s ease forwards}.opening.zoom{animation:openingZoom 1.55s cubic-bezier(.2,.8,.2,1) forwards}.opening.curtain{animation:none}
+@keyframes auroraDrift{from{transform:rotate(-12deg) translateX(-5%)}to{transform:rotate(18deg) translateX(6%)}}
+@keyframes auroraPulse{from{transform:scale(.85);opacity:.3}to{transform:scale(1.15);opacity:.8}}
+@keyframes auroraExit{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes orbitSpin{to{rotate:360deg}}
+@keyframes orbitExit{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes cinematicTop{to{transform:translateY(-105%)}}
+@keyframes cinematicBottom{to{transform:translateY(105%)}}
+@keyframes cinematicText{0%{opacity:0;transform:translateY(18px)}25%,72%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes cinematicExit{0%,80%{background:var(--intro-bg)}100%{background:transparent}}
+@media(max-width:520px){.studio-grid{grid-template-columns:1fr}.nfc-card{min-height:170px}}
 
 /* Rich profile layouts, editable details, and photo journal */
 .page{transition:max-width .3s ease}.page.width-wide{width:min(100%,820px)}
@@ -136,7 +168,39 @@ dialog{border:1px solid #555064;background:#1b1d27;color:var(--ink);border-radiu
 @keyframes cinemaTitle{0%{opacity:0;letter-spacing:.3em;filter:blur(10px);transform:translateY(15px)}45%{opacity:1;filter:blur(0)}100%{letter-spacing:-.02em;opacity:1;transform:translateY(0)}}
 @keyframes openingFade{0%,68%{opacity:1}100%{opacity:0;visibility:hidden}}
 @keyframes openingZoom{0%{opacity:1;transform:scale(1)}65%{opacity:1;transform:scale(1.08)}100%{opacity:0;transform:scale(1.18);visibility:hidden}}
-@keyframes curtainOut{to{transform:translateY(-105%)}}@keyframes curtainDown{to{transform:translateY(105%)}}@keyframes markOut{to{opacity:0}}
+@keyframes curtainOut{to{transform:translateY(-105%)}}@keyframes curtainDown{to{transform:translateY(105%)}}
+@keyframes markOut{to{opacity:0}}
+/* Modern intro templates: Aurora Bloom, Orbit Portal, Cinematic Reveal */
+.opening{overflow:hidden;background:var(--intro-bg,#090a13);color:var(--intro-text,#fff);isolation:isolate;animation:none}
+.opening-content{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;padding:28px;text-align:center;max-width:min(88vw,620px)}
+.opening-icon{width:86px;height:86px;border-radius:27px;display:grid;place-items:center;font-size:42px;color:var(--intro-text,#fff);background:linear-gradient(145deg,color-mix(in srgb,var(--intro-accent,#b9a2ff) 35%,transparent),#ffffff0a);border:1px solid color-mix(in srgb,var(--intro-accent,#b9a2ff) 65%,transparent);box-shadow:0 0 65px color-mix(in srgb,var(--intro-accent,#b9a2ff) 40%,transparent)}
+.opening-logo{width:100px;height:100px;object-fit:contain;border-radius:22px;filter:drop-shadow(0 0 24px color-mix(in srgb,var(--intro-accent,#b9a2ff) 45%,transparent))}
+.opening-title{font-size:clamp(30px,7vw,58px);font-weight:850;letter-spacing:-.055em;line-height:1.05;color:var(--intro-text,#fff)}
+.opening-subtitle{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--intro-text,#fff) 72%,transparent)}
+.opening-sound,.opening-preview-close{position:absolute;z-index:5;bottom:24px;border:1px solid #ffffff38;background:#ffffff12;color:#fff;border-radius:99px;padding:10px 15px;font:inherit;font-size:12px;pointer-events:auto;cursor:pointer}
+.opening-sound{right:22px}.opening-preview-close{left:22px}
+.opening.aurora{background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--intro-accent) 42%,transparent),transparent 55%),radial-gradient(ellipse at 10% 10%,#345c7866,transparent 45%),var(--intro-bg,#090a13);animation:auroraExit 2.7s ease forwards}
+.opening.aurora:before,.opening.aurora:after{content:"";position:absolute;inset:-35%;z-index:1;pointer-events:none;filter:blur(30px);opacity:.7}
+.opening.aurora:before{background:conic-gradient(from 40deg,transparent 0 20%,color-mix(in srgb,var(--intro-accent) 45%,transparent) 30%,transparent 48%);animation:auroraDrift 5s ease-in-out infinite alternate}
+.opening.aurora:after{background:radial-gradient(ellipse at 50% 50%,transparent 28%,color-mix(in srgb,var(--intro-accent) 18%,transparent) 62%,transparent 72%);animation:auroraPulse 2s ease-in-out infinite alternate}
+.opening.orbit{background:radial-gradient(circle at center,color-mix(in srgb,var(--intro-accent) 20%,var(--intro-bg)) 0,var(--intro-bg) 65%);animation:orbitExit 2.7s ease forwards}
+.opening.orbit:before,.opening.orbit:after{content:"";position:absolute;width:min(72vw,440px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--intro-accent) 80%,transparent);border-radius:50%;box-shadow:0 0 35px color-mix(in srgb,var(--intro-accent) 28%,transparent),inset 0 0 35px color-mix(in srgb,var(--intro-accent) 18%,transparent);animation:orbitSpin 7s linear infinite}
+.opening.orbit:after{width:min(94vw,580px);transform:rotateX(68deg);animation:orbitSpin 10s linear infinite reverse;opacity:.55}
+.opening.cinematic{background:var(--intro-bg,#090a13);animation:cinematicExit 2.7s cubic-bezier(.7,0,.2,1) forwards}
+.opening.cinematic:before,.opening.cinematic:after{content:"";position:absolute;left:0;right:0;height:51%;z-index:2;background:linear-gradient(110deg,#111,var(--intro-accent),#171323);animation:cinematicTop 1.15s cubic-bezier(.7,0,.2,1) 1.15s forwards}
+.opening.cinematic:before{top:0}.opening.cinematic:after{bottom:0;animation-name:cinematicBottom}
+.opening.cinematic .opening-content{animation:cinematicText 2.7s ease forwards}
+.opening.fade{animation:openingFade 1.55s ease forwards}.opening.zoom{animation:openingZoom 1.55s cubic-bezier(.2,.8,.2,1) forwards}.opening.curtain{animation:none}
+@keyframes auroraDrift{from{transform:rotate(-12deg) translateX(-5%)}to{transform:rotate(18deg) translateX(6%)}}
+@keyframes auroraPulse{from{transform:scale(.85);opacity:.3}to{transform:scale(1.15);opacity:.8}}
+@keyframes auroraExit{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes orbitSpin{to{rotate:360deg}}
+@keyframes orbitExit{0%,72%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes cinematicTop{to{transform:translateY(-105%)}}
+@keyframes cinematicBottom{to{transform:translateY(105%)}}
+@keyframes cinematicText{0%{opacity:0;transform:translateY(18px)}25%,72%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+@keyframes cinematicExit{0%,80%{background:var(--intro-bg)}100%{background:transparent}}
+
 @media(max-width:540px){.opening-logo{width:78px;height:78px;border-radius:23px}.opening-icon{width:76px;height:76px;border-radius:22px;font-size:34px}.opening-sound,.opening-preview-close{top:12px}.opening-sound{right:12px}.opening-preview-close{left:12px}.nfc-card{min-height:155px;padding:16px}.nfc-card .card-title{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.opening,.opening *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
