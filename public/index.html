@@ -144,25 +144,31 @@ dialog{border:1px solid #555064;background:#1b1d27;color:var(--ink);border-radiu
 .studio-section h3{font-size:15px;margin:0 0 5px;letter-spacing:-.02em}.studio-section .hint{margin:0 0 12px}.studio-rule{border:0;border-top:1px solid var(--line);margin:20px 0}.intro-logo-preview{height:120px;border:1px dashed #51496b;border-radius:18px;display:grid;place-items:center;margin:10px 0 14px;background:radial-gradient(circle at 50% 30%,#b9a2ff20,transparent 60%),#11131a}.intro-logo-preview img{width:74px;height:74px;object-fit:cover;border-radius:22px;box-shadow:0 8px 28px #b9a2ff44}.intro-logo-preview span{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:#b9a2ff22;border:1px solid #b9a2ff88;color:#eee6ff;font-size:32px}.sound-option{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
 
 
-/* Landing page motion system: subtle, accessible, independent of intro splash */
-#publicPage{animation:pageArrive .8s cubic-bezier(.2,.75,.25,1) both}
-#publicPage .brand{animation:brandArrive .7s .12s both}
-#publicPage section:not(.cover){opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1)}
-#publicPage section.motion-visible{opacity:1;transform:none}
-#publicPage .cover{overflow:hidden;position:relative}
-#publicPage .cover img{transform:scale(1.035);animation:coverDrift 12s ease-in-out infinite alternate}
-#publicPage .avatar{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
-#publicPage .avatar:hover{transform:translateY(-6px) rotate(-3deg) scale(1.035);box-shadow:0 18px 48px color-mix(in srgb,var(--accent) 38%,transparent)}
-#publicPage .social-card,#publicPage .box,#publicPage .fact-card,#publicPage .feed-card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
-#publicPage .social-card:hover,#publicPage .box:hover,#publicPage .fact-card:hover,#publicPage .feed-card:hover{transform:translateY(-5px);box-shadow:0 18px 42px #0003}
-#publicPage .feed-photo img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-#publicPage .feed-card:hover .feed-photo img{transform:scale(1.055)}
-#publicPage .section .kicker{animation:kickerGlow 4s ease-in-out infinite alternate}
-@keyframes pageArrive{from{opacity:0}to{opacity:1}}
-@keyframes brandArrive{from{opacity:0;transform:translateY(-10px);letter-spacing:.3em}to{opacity:1;transform:none;letter-spacing:normal}}
-@keyframes coverDrift{from{transform:scale(1.035) translateY(0)}to{transform:scale(1.09) translateY(-1.5%)}}
-@keyframes kickerGlow{from{text-shadow:0 0 0 transparent}to{text-shadow:0 0 18px color-mix(in srgb,var(--accent) 40%,transparent)}}
-@media(prefers-reduced-motion:reduce){#publicPage,#publicPage *{animation:none!important;transition:none!important;scroll-behavior:auto!important}#publicPage section:not(.cover){opacity:1;transform:none}}
+/* YourSpace motion refresh: resilient section reveals and subtle living details */
+#publicPage{animation:ysPageEnter .8s ease both;}
+#publicPage .brand{animation:ysBrandEnter .8s cubic-bezier(.2,.8,.2,1) both;}
+#publicPage section{opacity:1;transform:none;}
+#publicPage.motion-ready section:not(.motion-in){opacity:0;transform:translateY(28px) scale(.985);}
+#publicPage.motion-ready section.motion-in{opacity:1;transform:translateY(0) scale(1);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--motion-delay,0ms);}
+#publicPage .cover{overflow:hidden;position:relative;}
+#publicPage .cover:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff16 48%,transparent 72%);transform:translateX(-120%);animation:ysCoverShine 2.2s .5s ease both;}
+#publicPage .cover img{transform:scale(1.04);animation:ysCoverDrift 16s ease-in-out infinite alternate;}
+#publicPage .avatar{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease;}
+#publicPage .avatar:hover{transform:translateY(-7px) rotate(-2deg) scale(1.035);box-shadow:0 20px 50px color-mix(in srgb,var(--accent) 35%,transparent);}
+#publicPage .social-card,#publicPage .fact-card,#publicPage .feed-card,#publicPage .features .box{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease,border-color .4s ease;}
+#publicPage.motion-ready .social-card,#publicPage.motion-ready .fact-card,#publicPage.motion-ready .feed-card,#publicPage.motion-ready .features .box{opacity:0;transform:translateY(18px);}
+#publicPage.motion-ready .social-card.motion-in,#publicPage.motion-ready .fact-card.motion-in,#publicPage.motion-ready .feed-card.motion-in,#publicPage.motion-ready .features .box.motion-in{opacity:1;transform:translateY(0);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1);transition-delay:var(--card-delay,0ms);}
+#publicPage .social-card:hover,#publicPage .fact-card:hover,#publicPage .feed-card:hover,#publicPage .features .box:hover{transform:translateY(-6px);box-shadow:0 18px 44px #0003;}
+#publicPage .feed-photo{overflow:hidden;}
+#publicPage .feed-photo img{transition:transform .8s cubic-bezier(.2,.7,.2,1);}
+#publicPage .feed-card:hover .feed-photo img{transform:scale(1.07);}
+#publicPage .kicker{animation:ysKickerGlow 4s ease-in-out infinite alternate;}
+@keyframes ysPageEnter{from{opacity:0}to{opacity:1}}
+@keyframes ysBrandEnter{from{opacity:0;transform:translateY(-12px);letter-spacing:.22em}to{opacity:1;transform:none;letter-spacing:normal}}
+@keyframes ysCoverDrift{from{transform:scale(1.04) translateY(0)}to{transform:scale(1.1) translateY(-1.5%)}}
+@keyframes ysCoverShine{0%{transform:translateX(-120%)}65%,100%{transform:translateX(120%)}}
+@keyframes ysKickerGlow{from{text-shadow:0 0 0 transparent}to{text-shadow:0 0 18px color-mix(in srgb,var(--accent) 45%,transparent)}}
+@media(prefers-reduced-motion:reduce){#publicPage,#publicPage *{animation:none!important;transition:none!important}#publicPage.motion-ready section,#publicPage.motion-ready .social-card,#publicPage.motion-ready .fact-card,#publicPage.motion-ready .feed-card,#publicPage.motion-ready .features .box{opacity:1!important;transform:none!important}}
 
 </style>
 </head>
@@ -291,29 +297,43 @@ function studioDialog(){if(!S||S.role!=="admin")return;const d=PROF.cardDesign||
  <div class="studio-preview"><div><div class="hint">FRONT PREVIEW</div><div id="frontPreview">${cardMarkup({...d,frontTemplate:d.frontTemplate||d.template||"aurora"},"front",EDITU)}</div></div><div><div class="hint">BACK PREVIEW</div><div id="backPreview">${cardMarkup({...d,backTemplate:d.backTemplate||(d.template==="aurora"?"mono":d.template)||"mono"},"back",EDITU)}</div></div></div><button class="btn primary full" style="margin-top:15px" data-act="studio-save">Save studio settings</button></div>`)}
 
 function playOpening(x={},fallbackName=""){
- const animation=String(x.animation||"aurora");
- if(animation==="none"||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const allowed=["aurora","orbit","cinematic","fade","zoom","curtain"];
- const style=allowed.includes(animation)?animation:"aurora";
- const splash=document.createElement("div");splash.className="opening "+style;
- splash.style.setProperty("--intro-bg",x.background||"#090a13");splash.style.setProperty("--intro-accent",x.accent||"#b9a2ff");splash.style.setProperty("--intro-text",x.textColor||"#ffffff");
- splash.innerHTML=openingMarkup(x,fallbackName,false);document.body.appendChild(splash);
- const duration={aurora:2450,orbit:2500,cinematic:2550,fade:1450,zoom:1550,curtain:1550}[style];
- window.setTimeout(()=>splash.remove(),duration+180);
+ const style=allowed.includes(String(x.animation))?String(x.animation):"aurora";
+ if(style==="none")return;
+ const splash=document.createElement("div");
+ splash.className="opening "+style;
+ splash.style.setProperty("--intro-bg",x.background||"#090a13");
+ splash.style.setProperty("--intro-accent",x.accent||"#b9a2ff");
+ splash.style.setProperty("--intro-text",x.textColor||"#ffffff");
+ splash.innerHTML=openingMarkup(x,fallbackName,false);
+ document.body.appendChild(splash);
+ const duration={aurora:2700,orbit:2700,cinematic:2800,fade:1700,zoom:1750,curtain:1750}[style];
+ // CSS animation is primary; timeout is deterministic cleanup if animation events fail.
+ window.setTimeout(()=>{splash.remove()},duration+250);
 }
 function initLandingMotion(){
  const root=$("publicPage");if(!root)return;
- const sections=[...root.querySelectorAll("section:not(.cover)")];
- if(!("IntersectionObserver" in window)){sections.forEach(el=>el.classList.add("motion-visible"));return}
- const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("motion-visible");observer.unobserve(entry.target)}})},{threshold:.08,rootMargin:"0px 0px -35px 0px"});
- sections.forEach((el,i)=>{el.style.transitionDelay=Math.min(i%3,2)*90+"ms";observer.observe(el)});
+ const sections=[...root.querySelectorAll("section")];
+ const cards=[...root.querySelectorAll(".social-card,.fact-card,.feed-card,.features .box")];
+ root.classList.add("motion-ready");
+ if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add("motion-in");observer.unobserve(entry.target)}
+  }),{threshold:.08,rootMargin:"0px 0px -30px 0px"});
+  sections.forEach((el,i)=>{el.style.setProperty("--motion-delay",Math.min(i,5)*90+"ms");observer.observe(el)});
+  cards.forEach((el,i)=>{el.style.setProperty("--card-delay",(i%4)*70+"ms");observer.observe(el)});
+ }else{sections.concat(cards).forEach(el=>el.classList.add("motion-in"))}
+ // Reveal above-the-fold elements even when observer reports late.
+ requestAnimationFrame(()=>{sections.filter(el=>el.getBoundingClientRect().top<innerHeight*.92).forEach(el=>el.classList.add("motion-in"))});
 }
 function previewAnimation(){
  if(!S||S.role!=="admin")return;
  const x=experienceDraftFromForm(),dlg=$("previewDlg");
- const style=["aurora","orbit","cinematic","fade","zoom","curtain"].includes(x.animation)?x.animation:"aurora";
- dlg.innerHTML=`<div class="opening ${style}" id="introPreview" style="--intro-bg:${esc(x.background)};--intro-accent:${esc(x.accent)};--intro-text:${esc(x.textColor)}">${openingMarkup(x,PROF?.name||"YOURSPACE",true)}</div>`;
- dlg.showModal();const timer=window.setTimeout(()=>{if(dlg.open)dlg.close()},2900);
+ const allowed=["aurora","orbit","cinematic","fade","zoom","curtain"];
+ const style=allowed.includes(x.animation)?x.animation:"aurora";
+ dlg.innerHTML=`<div class="opening ${style}" style="--intro-bg:${esc(x.background)};--intro-accent:${esc(x.accent)};--intro-text:${esc(x.textColor)}">${openingMarkup(x,PROF?.name||"YOURSPACE",true)}</div>`;
+ dlg.showModal();
+ const timer=window.setTimeout(()=>{if(dlg.open)dlg.close()},3100);
  dlg.addEventListener("close",()=>{clearTimeout(timer);dlg.innerHTML=""},{once:true});
 }
 function experienceDraftFromForm(){return {animation:$ ("animPick").value,sound:$ ("soundPick").checked,title:$ ("introTitle").value.trim(),subtitle:$ ("introSubtitle").value.trim(),icon:$ ("introIcon").value.trim()||"✦",logo:introLogoDraft,background:$ ("introBg").value,accent:$ ("introAccent").value,textColor:$ ("introTextColor").value}}
