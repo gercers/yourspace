@@ -51,3 +51,10 @@ Netlify: Domain management > Add domain. Use this domain for NFC links, never th
 - NFC artwork templates remain Aurora gradient, Minimal monochrome, and Orbit glow. Edit front title/subtitle, back title/message, background and accent colors.
 - NFC preview shows both sides. The NFC chip still stores the customer's page URL; artwork is a visual/print design and does not write the chip.
 - Admin-only style, theme, animation, and NFC settings are enforced server-side. Customer profile saves can change personal content and photo posts, but preserve admin-only design settings.
+
+
+## Admin Experience Studio (expanded)
+
+Admin can configure each public landing intro with Aurora Bloom, Orbit Portal, Cinematic Reveal, or classic transitions. Intro supports a custom uploaded logo/photo, icon or initials, title, subtitle, background, accent, and text colors. Optional sound appears as a tap-to-play control to respect browser autoplay restrictions.
+
+The NFC card studio supports independent front and back templates: Aurora, Mono, Orbit, Editorial, and Holographic. Both sides share editable title/subtitle fields and card background, accent, and text colors. Customer API updates cannot change admin-owned experience, layout, theme, or NFC card design settings.

@@ -56,8 +56,8 @@ export function blankProfile(name, theme = DEF_THEME) {
     design: { style: "glass", width: "standard", hero: "cover" },
     socials: [{ name: "Facebook", url: "https://facebook.com/yourname", caption: "Follow along", image: "" }, { name: "Instagram", url: "https://instagram.com/yourname", caption: "Life in frames", image: "" }, { name: "TikTok", url: "https://tiktok.com/@yourname", caption: "Watch more", image: "" }],
     theme: cleanTheme(theme),
-    experience: { animation: "fade", sound: false },
-    cardDesign: { template: "aurora", frontTitle: str(name, 40), frontSubtitle: "TAP TO CONNECT", backTitle: "YOURSPACE", backText: "Scan or tap to open my page", background: "#171827", accent: "#b9a2ff" },
+    experience: { animation: "aurora", sound: false, title: str(name, 60), subtitle: "A LITTLE SPACE ABOUT ME", icon: "✦", logo: "", background: "#090a13", accent: "#b9a2ff", textColor: "#ffffff" },
+    cardDesign: { template: "aurora", frontTemplate: "aurora", backTemplate: "mono", frontTitle: str(name, 40), frontSubtitle: "TAP TO CONNECT", backTitle: "YOURSPACE", backText: "Scan or tap to open my page", background: "#171827", accent: "#b9a2ff", textColor: "#ffffff" },
   };
 }
 export function cleanContent(p, existing) {
@@ -170,11 +170,26 @@ export function createHandler({ store, env }) {
       if (m === "PUT") {
         const theme = cleanTheme(body?.profile?.theme, a.profile.theme);
         const old = a.profile;
-        const experience = { animation: ["fade", "zoom", "curtain", "aurora", "orbit", "cinematic", "none"].includes(body?.profile?.experience?.animation) ? body.profile.experience.animation : (old.experience?.animation || "fade"), sound: body?.profile?.experience?.sound === true };
+        const rawExperience = body?.profile?.experience || old.experience || {};
+        const experience = {
+          animation: ["fade", "zoom", "curtain", "aurora", "orbit", "cinematic", "none"].includes(rawExperience.animation) ? rawExperience.animation : "aurora",
+          sound: rawExperience.sound === true,
+          title: str(rawExperience.title, 60) || old.name,
+          subtitle: str(rawExperience.subtitle, 100),
+          icon: str(rawExperience.icon, 12) || "✦",
+          logo: img(rawExperience.logo),
+          background: color(rawExperience.background, "#090a13"),
+          accent: color(rawExperience.accent, "#b9a2ff"),
+          textColor: color(rawExperience.textColor, "#ffffff"),
+        };
         const rawDesign = body?.profile?.design || old.design || {};
         const design = { style: ["glass", "editorial", "neon"].includes(rawDesign.style) ? rawDesign.style : "glass", width: ["standard", "wide"].includes(rawDesign.width) ? rawDesign.width : "standard", hero: ["cover", "minimal", "split"].includes(rawDesign.hero) ? rawDesign.hero : "cover" };
         const cd = body?.profile?.cardDesign || old.cardDesign || {};
-        const cardDesign = { template: ["aurora", "mono", "orbit"].includes(cd.template) ? cd.template : "aurora", frontTitle: str(cd.frontTitle, 40) || old.name, frontSubtitle: str(cd.frontSubtitle, 50), backTitle: str(cd.backTitle, 40), backText: str(cd.backText, 100), background: color(cd.background, "#171827"), accent: color(cd.accent, "#b9a2ff") };
+        const validCardTemplates = ["aurora", "mono", "orbit", "editorial", "holo"];
+        const legacyTemplate = validCardTemplates.includes(cd.template) ? cd.template : "aurora";
+        const frontTemplate = validCardTemplates.includes(cd.frontTemplate) ? cd.frontTemplate : legacyTemplate;
+        const backTemplate = validCardTemplates.includes(cd.backTemplate) ? cd.backTemplate : (legacyTemplate === "aurora" ? "mono" : legacyTemplate);
+        const cardDesign = { template: legacyTemplate, frontTemplate, backTemplate, frontTitle: str(cd.frontTitle, 40) || old.name, frontSubtitle: str(cd.frontSubtitle, 50), backTitle: str(cd.backTitle, 40), backText: str(cd.backText, 100), background: color(cd.background, "#171827"), accent: color(cd.accent, "#b9a2ff"), textColor: color(cd.textColor, "#ffffff") };
         a.profile = { ...cleanContent(body?.profile, a.profile), theme, design, experience, cardDesign };
         await putAcct(a); return json({ profile: a.profile });
       }
